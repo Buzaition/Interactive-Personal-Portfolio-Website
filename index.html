@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soft-Dev Portfolio - Buzaition</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Lucide icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Load Three.js for 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-gray-900 text-gray-200 antialiased">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-gray-900/95 backdrop-blur-sm shadow-md">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold tracking-wider logo-ripple-container">
+                <!-- The text content will be replaced by JS with wrapped spans -->
+                <span id="neon-buzaition">Buzaition</span>
+            </a>
+            <div class="hidden md:flex space-x-8 text-lg" id="main-nav">
+                <a href="#about" class="transition duration-300 nav-link">About</a>
+                <a href="#skills" class="transition duration-300 nav-link">Skills</a>
+                <a href="#projects" class="transition duration-300 nav-link">Projects</a>
+                <a href="#contact" class="transition duration-300 nav-link">Contact</a>
+            </div>
+            <!-- Mobile Menu Placeholder (Not implemented for simplicity, but reserved) -->
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero" class="pt-24 pb-20 md:pt-40 md:pb-32 text-center bg-gray-900 overflow-hidden relative">
+            <!-- 3D Background Container -->
+            <div id="three-bg"></div>
+
+            <!-- Content Wrapper to ensure text is on top -->
+            <div class="relative z-10 max-w-4xl mx-auto px-4">
+                <p class="text-xl md:text-2xl text-teal-400 mb-3 font-mono tracking-wider">
+                    `Developer. Innovator. Problem Solver.`
+                </p>
+                <!-- ANIMATED H1 TITLE -->
+                <h1 class="text-5xl sm:text-7xl font-extrabold leading-tight text-white mb-6">
+                    Hello world, I'm Abuzaid Saad, <br>a <span id="role-text" class="text-neon">Software
+                        Developer</span>.
+                </h1>
+                <p class="text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto">
+                    Transforming complex requirements into elegant, scalable software solutions with a focus on
+                    performance and user experience.
+                </p>
+
+                <!-- UPDATED BUTTON WITH NEON BORDER EFFECT -->
+                <a href="#projects" class="neon-border-btn">
+                    <!-- The four spans for the animated border -->
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <!-- Button Content - using Tailwind classes for padding and layout -->
+                    <div
+                        class="flex items-center justify-center px-8 py-3 text-base font-medium rounded-full border border-teal-500/50 transition duration-300">
+                        View My Work
+                        <i data-lucide="arrow-right" class="w-5 h-5 ml-2"></i>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-24 bg-gray-800 border-t border-b border-gray-700">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-neon mb-4">About Me</h2>
+                    <p class="text-gray-400 text-lg">A brief look into my journey and philosophy.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-6 text-lg text-gray-300">
+                        <p>I started my coding journey five years ago with Python and quickly fell in love with the
+                            process of building things from scratch. My primary expertise lies in the full stack—from
+                            designing efficient databases (PostgreSQL/MongoDB) to developing robust backend services
+                            (Node.js/Express) and crafting intuitive front-end user interfaces (React/Vue).</p>
+                        <p>I thrive in fast-paced environments where I can tackle challenging performance problems and
+                            contribute to open-source communities. I am constantly learning, currently exploring Machine
+                            Learning integration and cloud deployment via Kubernetes. My goal is always to deliver
+                            clean, maintainable, and well-tested code.</p>
+                    </div>
+                    <div class="bg-gray-700 p-6 rounded-xl shadow-xl border border-teal-500/30">
+                        <h3 class="text-2xl font-semibold text-white mb-4 flex items-center">
+                            <i data-lucide="brain" class="w-6 h-6 mr-3 text-teal-400"></i>
+                            My Philosophy
+                        </h3>
+                        <ul class="list-disc list-inside space-y-3 text-gray-300 ml-4">
+                            <li>**Simplicity:** Write code that is easy to understand and maintain.</li>
+                            <li>**Scalability:** Design systems that can grow with the user base.</li>
+                            <li>**Testing:** Ensure reliability through rigorous unit and integration testing.</li>
+                            <li>**Collaboration:** Work seamlessly with design and product teams.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-16 md:py-24">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-neon mb-4">Core Competencies</h2>
+                    <p class="text-gray-400 text-lg">My primary programming languages, frameworks, and tools.</p>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 text-center">
+
+                    <!-- Skill Card 1: JavaScript / TypeScript (Uses electric-border-glow on hover) -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="code" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">JavaScript / TypeScript</h3>
+                        <p class="text-sm text-gray-400">Primary language for front-end & back-end development.</p>
+                    </div>
+
+                    <!-- Skill Card 2: React / Next.js -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="layout-grid" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">React / Next.js</h3>
+                        <p class="text-sm text-gray-400">Modern component-based UI development.</p>
+                    </div>
+
+                    <!-- Skill Card 3: Node.js / Express -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="server" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">Node.js / Express</h3>
+                        <p class="text-sm text-gray-400">Building RESTful APIs and microservices.</p>
+                    </div>
+
+                    <!-- Skill Card 4: PostgreSQL / MongoDB -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="database" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">PostgreSQL / MongoDB</h3>
+                        <p class="text-sm text-gray-400">Relational and NoSQL database management.</p>
+                    </div>
+
+                    <!-- Skill Card 5: AWS / Docker -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="cloud" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">AWS / Docker</h3>
+                        <p class="text-sm text-gray-400">Cloud infrastructure and containerization.</p>
+                    </div>
+
+                    <!-- Skill Card 6: Git / CI/CD -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="git-branch" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">Git / CI/CD</h3>
+                        <p class="text-sm text-gray-400">Version control and automated deployment pipelines.</p>
+                    </div>
+
+                    <!-- Skill Card 7: Performance Tuning -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="zap" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">Performance Tuning</h3>
+                        <p class="text-sm text-gray-400">Optimizing application speed and memory usage.</p>
+                    </div>
+
+                    <!-- Skill Card 8: Security Principles -->
+                    <div
+                        class="skill-card bg-gray-800 p-6 rounded-xl border-2 border-transparent transition duration-300">
+                        <i data-lucide="key" class="w-10 h-10 mx-auto mb-3 text-teal-400"></i>
+                        <h3 class="text-xl font-semibold text-white">Security Principles</h3>
+                        <p class="text-sm text-gray-400">Implementing secure coding practices (OWASP).</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-16 md:py-24 bg-gray-800 border-t border-gray-700">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12">
+                    <h2 class="text-4xl font-bold text-neon mb-4">Featured Projects</h2>
+                    <p class="text-gray-400 text-lg">Showcasing my best work across different domains.</p>
+                </div>
+
+                <!-- Project Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button
+                        class="filter-button px-4 py-2 rounded-full text-gray-900 bg-teal-500 font-medium transition duration-300 active"
+                        data-filter="all">
+                        All Projects
+                    </button>
+                    <button
+                        class="filter-button px-4 py-2 rounded-full bg-gray-700 text-gray-200 hover:bg-teal-600 hover:text-gray-900 font-medium transition duration-300"
+                        data-filter="frontend">
+                        Frontend
+                    </button>
+                    <button
+                        class="filter-button px-4 py-2 rounded-full bg-gray-700 text-gray-200 hover:bg-teal-600 hover:text-gray-900 font-medium transition duration-300"
+                        data-filter="backend">
+                        Backend/API
+                    </button>
+                    <button
+                        class="filter-button px-4 py-2 rounded-full bg-gray-700 text-gray-200 hover:bg-teal-600 hover:hover:text-gray-900 font-medium transition duration-300"
+                        data-filter="devops">
+                        DevOps/Cloud
+                    </button>
+                </div>
+
+                <!-- Project Grid -->
+                <div id="project-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                    <!-- Project 1: Full Stack E-Commerce Platform -->
+                    <div class="project-card bg-gray-900 rounded-xl p-6 shadow-xl border border-gray-700"
+                        data-categories="frontend backend">
+                        <h3 class="text-2xl font-semibold text-white mb-2">E-Commerce Platform</h3>
+                        <p class="text-teal-400 text-sm mb-4 font-mono project-tech">React, Node.js, MongoDB, Stripe</p>
+                        <p class="text-gray-400 mb-4 project-description">A complete e-commerce solution with user
+                            authentication, shopping cart, and payment gateway integration. Focus on state management
+                            and security.</p>
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live Demo
+                            </a>
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub
+                            </a>
+                        </div>
+                        <button
+                            onclick="showRefineModal('E-Commerce Platform', 'React, Node.js, MongoDB, Stripe', 'A complete e-commerce solution with user authentication, shopping cart, and payment gateway integration. Focus on state management and security.')"
+                            class="w-full mt-4 flex items-center justify-center px-3 py-2 border border-teal-500 text-sm font-medium rounded-lg text-teal-300 bg-gray-700 hover:bg-gray-600 transition duration-300">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-1 text-yellow-300"></i> ✨ Refine Description
+                        </button>
+                    </div>
+
+                    <!-- Project 2: Real-time Chat Application -->
+                    <div class="project-card bg-gray-900 rounded-xl p-6 shadow-xl border border-gray-700"
+                        data-categories="backend frontend">
+                        <h3 class="text-2xl font-semibold text-white mb-2">Real-time Chat App</h3>
+                        <p class="text-teal-400 text-sm mb-4 font-mono project-tech">Vue.js, Socket.io, Express, Redis
+                        </p>
+                        <p class="text-gray-400 mb-4 project-description">Built a scalable, low-latency chat service
+                            supporting multiple rooms and persistent message history using websockets.</p>
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live Demo
+                            </a>
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub
+                            </a>
+                        </div>
+                        <button
+                            onclick="showRefineModal('Real-time Chat App', 'Vue.js, Socket.io, Express, Redis', 'Built a scalable, low-latency chat service supporting multiple rooms and persistent message history using websockets.')"
+                            class="w-full mt-4 flex items-center justify-center px-3 py-2 border border-teal-500 text-sm font-medium rounded-lg text-teal-300 bg-gray-700 hover:bg-gray-600 transition duration-300">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-1 text-yellow-300"></i> ✨ Refine Description
+                        </button>
+                    </div>
+
+                    <!-- Project 3: Automated Deployment Pipeline -->
+                    <div class="project-card bg-gray-900 rounded-xl p-6 shadow-xl border border-gray-700"
+                        data-categories="devops backend">
+                        <h3 class="text-2xl font-semibold text-white mb-2">CI/CD Automation</h3>
+                        <p class="text-teal-400 text-sm mb-4 font-mono project-tech">Jenkins, Docker, Kubernetes, Python
+                        </p>
+                        <p class="text-gray-400 mb-4 project-description">Created an automated CI/CD pipeline from
+                            commit to production deployment using Jenkins and Dockerized microservices on AWS EKS.</p>
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Documentation
+                            </a>
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="github" class="w-4 h-4 mr-1"></i> Code Snippets
+                            </a>
+                        </div>
+                        <button
+                            onclick="showRefineModal('CI/CD Automation', 'Jenkins, Docker, Kubernetes, Python', 'Created an automated CI/CD pipeline from commit to production deployment using Jenkins and Dockerized microservices on AWS EKS.')"
+                            class="w-full mt-4 flex items-center justify-center px-3 py-2 border border-teal-500 text-sm font-medium rounded-lg text-teal-300 bg-gray-700 hover:bg-gray-600 transition duration-300">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-1 text-yellow-300"></i> ✨ Refine Description
+                        </button>
+                    </div>
+
+                    <!-- Project 4: Data Visualization Dashboard -->
+                    <div class="project-card bg-gray-900 rounded-xl p-6 shadow-xl border border-gray-700"
+                        data-categories="frontend">
+                        <h3 class="text-2xl font-semibold text-white mb-2">Data Viz Dashboard</h3>
+                        <p class="text-teal-400 text-sm mb-4 font-mono project-tech">React, D3.js, REST API</p>
+                        <p class="text-gray-400 mb-4 project-description">A dynamic dashboard consuming a third-party
+                            API to display complex financial data using interactive charts and graphs with D3.js.</p>
+                        <div class="flex space-x-4 mt-4">
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="external-link" class="w-4 h-4 mr-1"></i> Live Demo
+                            </a>
+                            <a href="#" class="text-sm text-teal-400 hover:text-teal-300 flex items-center">
+                                <i data-lucide="github" class="w-4 h-4 mr-1"></i> GitHub
+                            </a>
+                        </div>
+                        <button
+                            onclick="showRefineModal('Data Viz Dashboard', 'React, D3.js, REST API', 'A dynamic dashboard consuming a third-party API to display complex financial data using interactive charts and graphs with D3.js.')"
+                            class="w-full mt-4 flex items-center justify-center px-3 py-2 border border-teal-500 text-sm font-medium rounded-lg text-teal-300 bg-gray-700 hover:bg-gray-600 transition duration-300">
+                            <i data-lucide="sparkles" class="w-4 h-4 mr-1 text-yellow-300"></i> ✨ Refine Description
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-16 md:py-24">
+            <div class="max-w-xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h2 class="text-4xl font-bold text-neon mb-4">Get In Touch</h2>
+                <p class="text-gray-400 text-lg mb-8">
+                    I'm currently open to new software development opportunities. Feel free to reach out!
+                </p>
+
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-700">
+                    <p class="text-3xl font-bold text-white mb-4">
+                        abuzaid.a.e@gmail.com
+                    </p>
+                    <a href="mailto:abuzaid.a.e@gmail.com"
+                        class="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-gray-900 bg-teal-500 hover:bg-teal-400 transition duration-300 mt-4">
+                        <i data-lucide="mail" class="w-5 h-5 mr-2"></i> Send Email
+                    </a>
+
+                    <div class="flex justify-center space-x-6 mt-8">
+                        <!-- LinkedIn Icon with Neon/Flicker/Scale Effect -->
+                        <a href="#" class="social-icon-neon">
+                            <i data-lucide="linkedin" class="w-8 h-8"></i>
+                        </a>
+                        <!-- GitHub Icon with Neon/Flicker/Scale Effect -->
+                        <a href="#" class="social-icon-neon">
+                            <i data-lucide="github" class="w-8 h-8"></i>
+                        </a>
+                        <!-- Twitter Icon with Neon/Flicker/Scale Effect -->
+                        <a href="#" class="social-icon-neon">
+                            <i data-lucide="twitter" class="w-8 h-8"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-700 py-6">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 text-sm">
+            <p>&copy; 2025 Buzaition. Built with <span class="text-red-500">&hearts;</span> and Tailwind CSS.</p>
+        </div>
+    </footer>
+
+
+    <div id="refine-modal" class="modal-overlay fixed inset-0 hidden items-center justify-center p-4">
+        <div
+            class="bg-gray-800 p-8 rounded-xl shadow-2xl w-full max-w-3xl border border-teal-500/50 transform transition-all duration-300">
+            <div class="flex justify-between items-center mb-6 border-b border-gray-700 pb-4">
+                <h3 id="modal-title" class="text-2xl font-bold text-neon flex items-center">
+                    <i data-lucide="sparkles" class="w-6 h-6 mr-2 text-yellow-300"></i> AI Project Refiner
+                </h3>
+                <button onclick="hideRefineModal()" class="text-gray-400 hover:text-white transition duration-300">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="mb-4">
+                <p class="text-sm text-gray-400 mb-2">Project: <span id="project-name"
+                        class="font-semibold text-white"></span> (<span id="project-tech" class="text-teal-400"></span>)
+                </p>
+                <p class="text-sm text-gray-400">Original Description: <span id="project-original-desc"></span></p>
+            </div>
+
+            <!-- Input/Options -->
+            <label for="refinement-goal" class="block text-lg font-medium text-white mb-2">Choose Refinement
+                Goal:</label>
+            <select id="refinement-goal"
+                class="w-full p-3 mb-4 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-teal-500 focus:border-teal-500">
+                <option value="pitch">Write a short, powerful elevator pitch (1-2 sentences).</option>
+                <option value="technical">Expand the description to focus heavily on technical challenges and solutions.
+                </option>
+                <option value="recruiter">Draft a short, engaging summary for a recruiter or hiring manager.</option>
+            </select>
+
+            <button onclick="refineProjectDescription()" id="generate-button"
+                class="w-full inline-flex items-center justify-center px-4 py-3 border border-transparent text-base font-medium rounded-lg text-gray-900 bg-teal-500 hover:bg-teal-400 transition duration-300">
+                <i data-lucide="send" class="w-5 h-5 mr-2"></i> Generate Refined Text
+            </button>
+
+            <!-- Output Area -->
+            <div class="mt-8 pt-6 border-t border-gray-700">
+                <h4 class="text-xl font-bold text-white mb-3">Refined Output:</h4>
+                <div id="loading-indicator" class="text-center py-8 hidden">
+                    <div
+                        class="loading-spinner w-10 h-10 border-4 border-gray-700 border-solid rounded-full mx-auto mb-3">
+                    </div>
+                    <p class="text-teal-400">Generating content...</p>
+                </div>
+                <div id="output-text"
+                    class="min-h-[100px] p-4 bg-gray-900 rounded-lg text-gray-300 whitespace-pre-wrap">
+                    Select a goal and click 'Generate' to see the AI-powered refinement here.
+                </div>
+                <div id="error-message" class="text-red-400 mt-4 hidden"></div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
